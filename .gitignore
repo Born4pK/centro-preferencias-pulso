@@ -1,0 +1,20 @@
+# Dependencias y artefactos de compilación
+node_modules/
+dist/
+coverage/
+
+# Base de datos local (se recrea y se siembra al iniciar el servidor)
+server/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Entorno y editores
+.env
+.env.*
+.vscode/
+.idea/
+*.log
+
+# Material personal de preparación (no hace parte de la entrega)
+GUION-VIDEO.md
