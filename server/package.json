@@ -1,0 +1,21 @@
+{
+  "name": "@pulso/server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API del centro de preferencias: GET/POST /api/v1/preferencias/{token} con persistencia SQLite.",
+  "author": "Georgio",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "test": "vitest run",
+    "perf": "tsx perf/carga.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@pulso/shared": "1.0.0",
+    "fastify": "^5.12.10"
+  }
+}
