@@ -24,5 +24,11 @@
     "perf": "npm run perf -w server",
     "a11y": "npm run a11y -w client",
     "verificar": "npm run typecheck && npm test && npm run perf"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
