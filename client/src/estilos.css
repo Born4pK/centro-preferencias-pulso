@@ -1,0 +1,340 @@
+/*
+ * Estilos del centro de preferencias. Autor: Georgio
+ *
+ * Criterios:
+ *  - Mobile first (70 % abre desde el celular) y usable desde 360 px de ancho, sin scroll horizontal (WCAG 1.4.10).
+ *  - Contraste AA o mejor; los pares de color están anotados con su relación de contraste aproximada.
+ *  - Foco siempre visible y no tapado (WCAG 2.4.7 y 2.4.11).
+ *  - Áreas táctiles de al menos 44 px (supera el mínimo de 24 px de WCAG 2.5.8).
+ *  - Unidades rem: el texto escala con la preferencia del usuario (WCAG 1.4.4).
+ *  - Sin estilos en línea: compatibles con la CSP estricta (style-src 'self').
+ */
+
+:root {
+  --color-texto: #1f1f1f;        /* sobre --color-fondo: ~16:1 */
+  --color-texto-suave: #4d4d4d;  /* sobre blanco: ~8.5:1 */
+  --color-fondo: #faf7f2;
+  --color-superficie: #ffffff;
+  --color-marca: #4a2c17;        /* café oscuro; blanco sobre él: ~13:1 */
+  --color-borde: #8a7a6d;        /* bordes de controles: ~4:1 sobre blanco (WCAG 1.4.11 pide 3:1) */
+  --color-error: #a4161a;        /* sobre blanco: ~7.5:1 */
+  --color-error-fondo: #fdecec;
+  --color-exito: #14532d;        /* sobre --color-exito-fondo: ~8.5:1 */
+  --color-exito-fondo: #e7f4ea;
+  --color-foco: #1a56db;         /* anillo de foco: ~5:1 sobre el fondo */
+  --radio: 0.5rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+#raiz {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Foco visible en todo lo interactivo; :focus-visible evita el anillo al hacer clic con el mouse. */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Títulos y contenedores enfocados por código: sin anillo (no son interactivos), pero sí se anuncian. */
+h1:focus,
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Texto solo para lectores de pantalla (patrón estándar "visually hidden"). */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Estructura --- */
+.encabezado {
+  background: var(--color-marca);
+  color: #fff;
+  padding: 1rem;
+  text-align: center;
+}
+
+.encabezado p {
+  margin: 0;
+}
+
+.marca {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.subtitulo {
+  font-size: 0.95rem;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.pie {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta {
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  padding: 1.25rem 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  color: var(--color-marca);
+}
+
+h2 {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+
+/* --- Datos de la suscripción --- */
+.suscripcion {
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.suscripcion div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.suscripcion dt {
+  font-weight: 600;
+}
+
+.suscripcion dt::after {
+  content: ':';
+}
+
+.suscripcion dd {
+  margin: 0;
+  overflow-wrap: anywhere; /* correos largos no generan scroll horizontal a 360 px */
+}
+
+.nota,
+.politica,
+.detalle {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* --- Formulario --- */
+fieldset {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.canal {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee5dc;
+}
+
+.canal:last-child {
+  border-bottom: 0;
+}
+
+.canal input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--color-marca);
+  cursor: pointer;
+}
+
+.canal label {
+  font-weight: 600;
+  min-height: 2.75rem; /* 44 px de área táctil junto con el checkbox */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.canal .detalle {
+  grid-column: 2;
+  margin: 0;
+}
+
+.campo {
+  margin: 1.5rem 0;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+}
+
+.campo .detalle {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+input[type='tel'] {
+  width: 100%;
+  max-width: 16rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem; /* ≥16 px evita el zoom automático de iOS al enfocar */
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: #fff;
+  color: var(--color-texto);
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.error-campo {
+  color: var(--color-error);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+/* --- Botones --- */
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.boton {
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radio);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid var(--color-marca);
+}
+
+.boton-primario {
+  background: var(--color-marca);
+  color: #fff;
+}
+
+.boton-secundario {
+  background: #fff;
+  color: var(--color-marca);
+}
+
+.boton[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+/* En pantallas más anchas, botones lado a lado. */
+@media (min-width: 36rem) {
+  .acciones {
+    flex-direction: row;
+  }
+  .tarjeta {
+    padding: 2rem;
+  }
+}
+
+/* --- Mensajes --- */
+.aviso,
+.resumen-errores {
+  border-radius: var(--radio);
+  padding: 0.875rem 1rem;
+  margin: 1rem 0;
+  border-left: 0.375rem solid;
+}
+
+.aviso-exito {
+  background: var(--color-exito-fondo);
+  color: var(--color-exito);
+  border-color: var(--color-exito);
+}
+
+.aviso-error,
+.resumen-errores {
+  background: var(--color-error-fondo);
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.resumen-errores ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.resumen-errores a {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+/* Respeta a quien pidió menos movimiento (no hay animaciones, pero se deja explícito para extensiones). */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Modo de alto contraste de Windows: los bordes y el foco usan colores del sistema. */
+@media (forced-colors: active) {
+  .boton,
+  .aviso,
+  .resumen-errores {
+    border: 2px solid CanvasText;
+  }
+}
